@@ -1,0 +1,27 @@
+<!-- src/main/resources/hibernate.cfg.xml -->
+<!DOCTYPE hibernate-configuration SYSTEM
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- параметры подключения -->
+        <property name="connection.driver_class">org.postgresql.Driver</property>
+        <property name="connection.url">jdbc:postgresql://localhost:5432/mydb</property> <!-- замените на свои параметры -->
+        <property name="connection.username">myuser</property>
+        <property name="connection.password">mypassword</property>
+
+        <!-- диалект -->
+        <property name="dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+
+        <!-- автоматическое создание таблиц (используйте update или validate) -->
+        <property name="hbm2ddl.auto">update</property>
+
+        <!-- показывать SQL в логах -->
+        <property name="show_sql">true</property>
+
+        <!-- включить форматирование SQL -->
+        <property name="format_sql">true</property>
+
+        <!-- Маппинг сущности -->
+        <mapping class="entity.User"/>
+    </session-factory>
+</hibernate-configuration>
